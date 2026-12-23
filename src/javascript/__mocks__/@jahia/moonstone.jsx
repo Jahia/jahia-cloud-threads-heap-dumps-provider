@@ -1,4 +1,4 @@
-/* Minimal moonstone mock for jest: render plain DOM so tests can assert on it. */
+/* Minimal moonstone mock for Vitest: render plain DOM so tests can assert on it. */
 import React from 'react';
 
 export const Button = ({label, onClick, isDisabled, buttonRef}) => (

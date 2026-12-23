@@ -1,11 +1,12 @@
 import React from 'react';
+import {vi} from 'vitest';
 import {render, screen} from '@testing-library/react';
 import {useMutation, useQuery} from '@apollo/client';
 import {buildJContentUrl, CloudDumpProviderAdmin} from './CloudDumpProvider';
 
-jest.mock('@jahia/moonstone');
-jest.mock('react-i18next');
-jest.mock('@apollo/client');
+vi.mock('@jahia/moonstone');
+vi.mock('react-i18next');
+vi.mock('@apollo/client');
 
 describe('buildJContentUrl', () => {
     it('maps a valid /sites/{site}/files path with a sub-path', () => {
@@ -40,12 +41,12 @@ describe('CloudDumpProviderAdmin save state transitions', () => {
     };
 
     beforeEach(() => {
-        jest.clearAllMocks();
+        vi.clearAllMocks();
         mockQueryLoaded();
     });
 
     it('renders the dumpPath read from the single network-only query', () => {
-        useMutation.mockReturnValue([jest.fn(), {loading: false}]);
+        useMutation.mockReturnValue([vi.fn(), {loading: false}]);
         render(<CloudDumpProviderAdmin/>);
         expect(screen.getByText('/var/tmp/cloud')).toBeTruthy();
         // Single query call: H-1 regression guard (was 2 useQuery calls).
