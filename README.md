@@ -4,7 +4,7 @@ Provides read-only JCR access to the thread dumps and heap dumps generated autom
 
 ## Requirements
 
-- Jahia 8.2.2.0+ (parent `org.jahia.modules:jahia-modules:8.2.2.0`)
+- Jahia 8.2.3.11+ (parent `org.jahia.modules:jahia-modules:8.2.3.11`)
 - Modules: `default`, `app-shell` 4.1+, `external-provider`, `graphql-dxm-provider`
 
 ## Architecture

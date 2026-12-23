@@ -5,7 +5,7 @@ Jahia OSGi module that mounts Jahia cloud dump files (`/var/tmp/cloud`) as a JCR
 ## Key Facts
 
 - **artifactId**: `jahia-cloud-threads-heap-dumps-provider` (module key: `cloudDumpProvider`)
-- **Parent**: `org.jahia.modules:jahia-modules:8.2.2.0` — packaging `bundle`, type `system`
+- **Parent**: `org.jahia.modules:jahia-modules:8.2.3.11` — packaging `bundle`, type `system`
 - **Java package**: `org.jahia.community.external.cloud` (GraphQL classes in `.graphql` subpackage)
 - **jahia-depends**: `default,app-shell=4.1,external-provider,graphql-dxm-provider`
 - **Admin UI build**: Vite + `@jahia/vite-federation-plugin` (Yarn 4 through Corepack), unit tests with Vitest
