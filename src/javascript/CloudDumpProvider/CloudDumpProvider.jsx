@@ -2,7 +2,7 @@ import React, {useCallback, useRef, useState} from 'react';
 import {useMutation, useQuery} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
 import {Button, Loader, Typography} from '@jahia/moonstone';
-import styles from './CloudDumpProvider.scss';
+import styles from './CloudDumpProvider.module.scss';
 import {GET_SETTINGS, SAVE_SETTINGS} from './CloudDumpProvider.gql';
 
 // Delay before restoring focus after a save, so the live region announcement

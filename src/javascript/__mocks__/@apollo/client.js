@@ -1,6 +1,8 @@
 /* Minimal @apollo/client mock. Tests override useQuery/useMutation per case. */
+import {vi} from 'vitest';
+
 export const gql = (...args) => args;
 
-export const useQuery = jest.fn(() => ({data: undefined, loading: false}));
+export const useQuery = vi.fn(() => ({data: undefined, loading: false}));
 
-export const useMutation = jest.fn(() => [jest.fn(() => Promise.resolve({data: {}})), {loading: false}]);
+export const useMutation = vi.fn(() => [vi.fn(() => Promise.resolve({data: {}})), {loading: false}]);
