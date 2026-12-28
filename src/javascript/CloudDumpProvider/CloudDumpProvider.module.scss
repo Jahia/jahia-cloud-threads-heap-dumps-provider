@@ -61,6 +61,13 @@
     border-color: #767676;
 }
 
+/* Moonstone draws a pale focus ring (1.74:1 on white); the tripled class outranks it. */
+.cdp_input.cdp_input.cdp_input:focus-within {
+    outline: 2px solid #0077cc;
+    outline-offset: 2px;
+    border-color: #0077cc;
+}
+
 .cdp_readOnly {
     font-family: monospace;
     font-size: 0.8125rem;
