@@ -1,7 +1,7 @@
 import React, {useCallback, useRef, useState} from 'react';
 import {useMutation, useQuery} from '@apollo/client';
 import {useTranslation} from 'react-i18next';
-import {Button, Loader, Typography} from '@jahia/moonstone';
+import {Button, Header, Input, LayoutContent, Loader, Paper, Typography} from '@jahia/moonstone';
 import styles from './CloudDumpProvider.module.scss';
 import {GET_SETTINGS, SAVE_SETTINGS} from './CloudDumpProvider.gql';
 
@@ -65,17 +65,45 @@ export const CloudDumpProviderAdmin = () => {
     const saveLiveMsg = saveStatus === 'success' ? t('label.saveSuccess') :
         saveStatus === 'error' ? t('label.saveError') : '';
 
+    const header = (
+        <Header
+            title={t('label.title')}
+            mainActions={
+                <>
+                    <Button
+                        size="big"
+                        variant="ghost"
+                        label={t('label.browseInJContent')}
+                        isDisabled={loading || !jContentUrl}
+                        aria-describedby="cdp-new-tab-hint"
+                        onClick={() => window.open(jContentUrl, '_blank')}
+                    />
+                    <span id="cdp-new-tab-hint" className={styles.cdp_sr_only}>{t('label.opensInNewTab')}</span>
+                    <Button
+                        buttonRef={saveBtnRef}
+                        size="big"
+                        label={t('label.save')}
+                        isDisabled={loading || saving || !mountPath.trim()}
+                        onClick={handleSave}
+                    />
+                </>
+            }
+        />
+    );
+
     if (loading) {
         return (
-            <div className={styles.cdp_loading} role="status">
-                <span className={styles.cdp_sr_only}>{t('label.loading')}</span>
-                <Loader size="big"/>
-            </div>
+            <LayoutContent hasPadding className={styles.cdp_layout} header={header}>
+                <div className={styles.cdp_loading} role="status">
+                    <span className={styles.cdp_sr_only}>{t('label.loading')}</span>
+                    <Loader size="big"/>
+                </div>
+            </LayoutContent>
         );
     }
 
     return (
-        <div className={styles.cdp_container}>
+        <LayoutContent hasPadding className={styles.cdp_layout} header={header}>
             {/* Separate always-in-DOM live regions so AT never sees role mutations */}
             <div role="status" aria-live="polite" aria-atomic="true" className={styles.cdp_sr_only}>
                 {saveStatus === 'success' ? saveLiveMsg : ''}
@@ -84,14 +112,19 @@ export const CloudDumpProviderAdmin = () => {
                 {saveStatus === 'error' ? saveLiveMsg : ''}
             </div>
 
-            <div className={styles.cdp_formSection}>
-                <div className={styles.cdp_header}>
-                    <h2>{t('label.title')}</h2>
+            {saveStatus === 'success' && (
+                <div aria-hidden="true" className={`${styles.cdp_alert} ${styles['cdp_alert--success']}`}>
+                    <span className={styles.cdp_alertIcon} aria-hidden="true">✓</span> {t('label.saveSuccess')}
                 </div>
+            )}
+            {saveStatus === 'error' && (
+                <div aria-hidden="true" className={`${styles.cdp_alert} ${styles['cdp_alert--error']}`}>
+                    <span className={styles.cdp_alertIcon} aria-hidden="true">✕</span> {t('label.saveError')}
+                </div>
+            )}
 
-                <div className={styles.cdp_description}>
-                    <Typography>{t('label.description')}</Typography>
-                </div>
+            <Paper className={styles.cdp_card}>
+                <Typography className={styles.cdp_description}>{t('label.description')}</Typography>
 
                 <div className={styles.cdp_form}>
                     {/* Read-only field: use dl/dt/dd for label/value association without htmlFor */}
@@ -105,10 +138,11 @@ export const CloudDumpProviderAdmin = () => {
                         <label className={styles.cdp_label} htmlFor="cdp-mount-path">
                             {t('label.mountPath')}
                         </label>
-                        <input
+                        <Input
                             ref={mountPathRef}
                             required
                             type="text"
+                            size="big"
                             id="cdp-mount-path"
                             className={styles.cdp_input}
                             value={mountPath}
@@ -132,38 +166,8 @@ export const CloudDumpProviderAdmin = () => {
                         )}
                     </div>
                 </div>
-
-                <div className={styles.cdp_actions}>
-                    {saveStatus === 'success' && (
-                        <div aria-hidden="true" className={`${styles.cdp_alert} ${styles['cdp_alert--success']}`}>
-                            <span className={styles.cdp_alertIcon} aria-hidden="true">✓</span> {t('label.saveSuccess')}
-                        </div>
-                    )}
-                    {saveStatus === 'error' && (
-                        <div aria-hidden="true" className={`${styles.cdp_alert} ${styles['cdp_alert--error']}`}>
-                            <span className={styles.cdp_alertIcon} aria-hidden="true">✕</span> {t('label.saveError')}
-                        </div>
-                    )}
-                    <div className={styles.cdp_buttons}>
-                        <Button
-                            buttonRef={saveBtnRef}
-                            label={t('label.save')}
-                            variant="primary"
-                            isDisabled={saving || !mountPath.trim()}
-                            onClick={handleSave}
-                        />
-                        <Button
-                            label={t('label.browseInJContent')}
-                            variant="secondary"
-                            isDisabled={!jContentUrl}
-                            aria-describedby="cdp-new-tab-hint"
-                            onClick={() => window.open(jContentUrl, '_blank')}
-                        />
-                        <span id="cdp-new-tab-hint" className={styles.cdp_sr_only}>{t('label.opensInNewTab')}</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+            </Paper>
+        </LayoutContent>
     );
 };
 
