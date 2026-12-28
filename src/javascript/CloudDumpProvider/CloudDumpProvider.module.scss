@@ -29,7 +29,8 @@
     width: 100%;
 }
 
-.cdp_description {
+/* The doubled class outranks the margin of the Moonstone Typography. */
+.cdp_description.cdp_description {
     margin-bottom: var(--moon-spacing-medium);
 }
 
