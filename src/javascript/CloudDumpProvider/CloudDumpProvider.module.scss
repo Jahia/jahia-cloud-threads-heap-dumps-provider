@@ -17,36 +17,28 @@
     padding: 3rem;
 }
 
-.cdp_container {
-    padding: 1.5rem 2rem;
-    max-width: 90%;
+/* The wrapper of LayoutContent wraps its flex column, so the content takes the width of the page. */
+.cdp_layout {
+    flex-wrap: nowrap;
+    width: 100%;
 }
 
-.cdp_formSection {
-    max-width: 90%;
+/* The white card that holds the content of the page, on the grey background of the administration. */
+.cdp_card {
+    box-sizing: border-box;
+    width: 100%;
 }
 
-.cdp_header {
-    margin-bottom: 0.5rem;
-
-    h2 {
-        font-size: 1.25rem;
-        font-weight: 600;
-        margin: 0;
-    }
-}
-
-.cdp_description {
-    margin-bottom: 1.75rem;
-    /* #595959 on white = 7.0:1 — replaces #666 (5.74:1) to meet SC 1.4.6 (AAA) */
-    color: #595959;
+/* The doubled class outranks the margin of the Moonstone Typography. */
+.cdp_description.cdp_description {
+    margin-bottom: var(--moon-spacing-medium);
 }
 
 .cdp_form {
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
-    margin-bottom: 1.75rem;
+    max-width: 700px;
 }
 
 .cdp_fieldGroup {
@@ -64,20 +56,16 @@
     color: #333;
 }
 
-.cdp_input {
-    width: 90%;
-    padding: 6px 10px;
-    /* #767676 on white = 4.54:1 — replaces #ccc which was ~1.6:1 (fails SC 1.4.11) */
-    border: 1px solid #767676;
-    border-radius: 4px;
-    font-size: 0.875rem;
+/* The doubled class outranks the light border of the Moonstone Input. #767676 on white = 4.54:1 (SC 1.4.11). */
+.cdp_input.cdp_input {
+    border-color: #767676;
+}
 
-    &:focus {
-        /* 2px outline replaces outline:none — SC 2.4.7 Focus Visible */
-        outline: 2px solid #0077cc;
-        outline-offset: 2px;
-        border-color: #0077cc;
-    }
+/* Moonstone draws a pale focus ring (1.74:1 on white); the tripled class outranks it. */
+.cdp_input.cdp_input.cdp_input:focus-within {
+    outline: 2px solid #0077cc;
+    outline-offset: 2px;
+    border-color: #0077cc;
 }
 
 .cdp_readOnly {
@@ -89,7 +77,7 @@
     border: 1px solid #767676;
     border-radius: 4px;
     padding: 6px 10px;
-    width: 90%;
+    width: 100%;
     box-sizing: border-box;
     display: block;
     /* Reset dd default margin */
@@ -105,21 +93,8 @@
     margin: 0;
 }
 
-.cdp_actions {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    align-items: flex-start;
-}
-
-.cdp_buttons {
-    display: flex;
-    flex-direction: row;
-    gap: 0.75rem;
-    align-items: center;
-}
-
 .cdp_alert {
+    margin-bottom: var(--moon-spacing-medium);
     padding: 10px 14px;
     border-radius: 4px;
     font-size: 0.875rem;

@@ -1,6 +1,6 @@
 import React from 'react';
 import {vi} from 'vitest';
-import {render, screen} from '@testing-library/react';
+import {render, screen, within} from '@testing-library/react';
 import {useMutation, useQuery} from '@apollo/client';
 import {buildJContentUrl, CloudDumpProviderAdmin} from './CloudDumpProvider';
 
@@ -51,6 +51,15 @@ describe('CloudDumpProviderAdmin save state transitions', () => {
         expect(screen.getByText('/var/tmp/cloud')).toBeTruthy();
         // Single query call: H-1 regression guard (was 2 useQuery calls).
         expect(useQuery).toHaveBeenCalledTimes(1);
+    });
+
+    it('shows the title and the page actions in the header of the page', () => {
+        useMutation.mockReturnValue([vi.fn(), {loading: false}]);
+        render(<CloudDumpProviderAdmin/>);
+        const header = screen.getByRole('banner');
+        expect(within(header).getByRole('heading', {level: 1}).textContent).toBe('label.title');
+        expect(within(header).getByText('label.save')).toBeTruthy();
+        expect(within(header).getByText('label.browseInJContent')).toBeTruthy();
     });
 
     // The asynchronous save success/error state transitions are exercised end-to-end by the

@@ -161,7 +161,7 @@ describe('Jahia Cloud Dump Provider', () => {
 
         it('shows the admin panel title', () => {
             cy.visit(configPath);
-            cy.contains('Jahia Cloud').should('be.visible');
+            cy.contains('h1', 'Jahia Cloud').should('be.visible');
         });
 
         it('shows the mount path input field', () => {
